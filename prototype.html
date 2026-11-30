@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efe5" />
+    <meta name="description" content="Try the first Wavelength prototype — an early look at the social music diary." />
+    <meta property="og:title" content="Wavelength — Check out our first prototype." />
+    <meta property="og:description" content="An early, clickable look at the Wavelength music diary." />
+    <title>Wavelength — Our first prototype</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./embed.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header page-gutter" id="top">
+        <a class="wordmark" href="./" aria-label="Wavelength home">Wavelength</a>
+
+        <nav class="header-actions" aria-label="Header links">
+          <a class="header-link" href="./#beta">Join the Beta</a>
+          <a class="header-link" href="https://www.instagram.com/wavelength.listening/" target="_blank" rel="noopener noreferrer">Follow Us</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero page-gutter" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">OUR FIRST PROTOTYPE</p>
+            <h1 id="hero-title">Check out our<br class="desktop-break" /> first prototype.</h1>
+            <p class="hero-description">Tap through an early version of Wavelength—browse the Daily Wave, rate what you're hearing, and get a feel for a music diary built around the songs worth remembering.</p>
+            <div class="prototype-actions">
+              <a class="pill-button hero-button" href="./mvp/">Open the prototype</a>
+              <a class="header-link" href="./mvp/dark.html">Try the dark version</a>
+            </div>
+            <p class="hero-note">Best viewed on your phone — it's an early build, so expect rough edges.</p>
+          </div>
+
+          <div class="phone-area">
+            <div class="phone" aria-label="Interactive Wavelength prototype">
+              <div class="dynamic-island" aria-hidden="true"></div>
+              <div class="phone-embed">
+                <iframe src="./mvp/" title="Wavelength prototype — tap around to try it" loading="lazy"></iframe>
+              </div>
+            </div>
+            <p class="phone-caption">try it out! tap, scroll, and rate a song.</p>
+          </div>
+        </section>
+
+        <section class="features page-gutter" aria-labelledby="features-title">
+          <div class="features-inner">
+            <h2 id="features-title">Music, remembered.</h2>
+            <p class="features-description">This is where Wavelength started. Join the beta to help shape what comes next.</p>
+            <a class="pill-button hero-button" href="./#beta">Join the Beta</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer page-gutter">
+        <a class="wordmark footer-brand" href="./">Wavelength</a>
+        <p>Made for people who listen closely.</p>
+      </footer>
+    </div>
+  </body>
+</html>

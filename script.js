@@ -3,49 +3,6 @@
 // connect signups to your existing Google Sheet. Do not put API keys here.
 const GOOGLE_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzTpUyhTRzzCV1FaJWwSQRx02bxc7GlpCwDTs4cW5InYHVtxND8ndDJsLgHBNqpq-hY/exec";
 
-const views = document.querySelectorAll('.phone-view');
-const ratingDots = document.querySelectorAll('.rating-dot');
-const saveButton = document.querySelector('[data-action="save"]');
-const ratingHelp = document.getElementById('rating-help');
-let selectedRating = 0;
-
-function showView(name) {
-  views.forEach((view) => {
-    const active = view.dataset.view === name;
-    view.hidden = !active;
-    view.classList.toggle('is-active', active);
-  });
-}
-
-function resetRating() {
-  selectedRating = 0;
-  saveButton.disabled = true;
-  ratingHelp.textContent = 'Tap a number to rate this song';
-  ratingDots.forEach((dot) => {
-    dot.classList.remove('selected');
-    dot.setAttribute('aria-pressed', 'false');
-  });
-}
-
-document.querySelectorAll('[data-action="rate"]').forEach((button) => {
-  button.addEventListener('click', () => { resetRating(); showView('rating'); });
-});
-document.querySelector('[data-action="back"]').addEventListener('click', () => showView('discover'));
-document.querySelector('[data-action="restart"]').addEventListener('click', () => { resetRating(); showView('discover'); });
-saveButton.addEventListener('click', () => { if (selectedRating) showView('saved'); });
-ratingDots.forEach((dot) => {
-  dot.addEventListener('click', () => {
-    selectedRating = Number(dot.dataset.rating);
-    ratingDots.forEach((item) => {
-      const pressed = Number(item.dataset.rating) === selectedRating;
-      item.classList.toggle('selected', pressed);
-      item.setAttribute('aria-pressed', String(pressed));
-    });
-    ratingHelp.textContent = `${selectedRating} out of 5 — ready to save`;
-    saveButton.disabled = false;
-  });
-});
-
 const signupForm = document.getElementById('beta-form');
 const formMessage = document.getElementById('form-message');
 const submitButton = signupForm.querySelector('button[type="submit"]');
