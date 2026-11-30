@@ -1,0 +1,818 @@
+<title>Wavelength Dark</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: one phone-width app column. Header, scrolling body, LIVE bar, and text tab bar.
+   Dark editorial base (image1) with big album-cover cards (image2). Deliberately single-theme dark. */
+:root {
+  --bg: #121212;
+  --surface: #1a1a1a;
+  --raised: #242322;
+  --line: #2a2a2a;
+  --fg: #ece8e1;
+  --fg-strong: #f6f2eb;
+  --muted: #9a958c;
+  --accent: #d9b98c;
+  --accent-ink: #1b1611;
+  --scrim: rgba(0, 0, 0, .8);
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gl: max(20px, env(safe-area-inset-left, 0px));
+  --gr: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: #0b0b0b;
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+* { box-sizing: border-box; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px; }
+
+.app {
+  position: relative;
+  height: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-left: var(--gl);
+  padding-right: var(--gr);
+}
+@media (min-width: 700px) {
+  .app { border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+}
+.bleed { margin-left: calc(-1 * var(--gl)); margin-right: calc(-1 * var(--gr)); padding-left: var(--gl); padding-right: var(--gr); }
+
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Header */
+.top { padding-block: 22px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex: none; }
+.top h1 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.05; margin: 8px 0 0; color: var(--fg-strong); text-wrap: balance; }
+.top .meta { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--muted); white-space: nowrap; padding-bottom: 6px; }
+
+main { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding-block: 0 28px; -webkit-overflow-scrolling: touch; }
+main::-webkit-scrollbar { width: 0; }
+
+.section { display: grid; gap: 14px; padding-top: 34px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sec-head .rule { flex: 1; max-width: 64px; height: 1px; background: var(--muted); opacity: .6; }
+
+/* Covers */
+.cover { position: relative; aspect-ratio: 1; max-width: 100%; background: var(--raised); overflow: hidden; flex: none; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .fallback { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; color: var(--fg); }
+.scrim::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to bottom, transparent, var(--scrim)); pointer-events: none; }
+.over { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; display: grid; gap: 4px; }
+.over .label { color: #e6dfd3; }
+.over .ttl { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--fg-strong); text-wrap: balance; }
+
+/* Friday hero */
+.hero { padding-top: 22px; display: grid; gap: 0; }
+.hero-btn { display: block; width: 100%; text-align: left; }
+.hero-body { background: var(--surface); padding: 16px; display: grid; gap: 14px; }
+.hero-body .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.reveal { display: flex; flex-wrap: wrap; gap: 8px; }
+.reveal .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; background: var(--raised); font-family: var(--mono); font-size: 12px; animation: rise .4s both; }
+.locked { display: flex; align-items: center; gap: 10px; }
+.locked .dots { display: flex; }
+.locked .dots .av { width: 28px; height: 28px; font-size: 10px; margin-right: -8px; border: 2px solid var(--surface); filter: blur(1.5px); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.strip { display: flex; gap: 0; border-block: 1px solid var(--line); margin-top: 22px; }
+.strip > div { flex: 1; padding-block: 14px; display: grid; gap: 4px; }
+.strip > div + div { border-left: 1px solid var(--line); padding-left: 14px; }
+.strip b { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; color: var(--fg-strong); }
+
+/* Rows (image1 anatomy) */
+.rows { display: grid; }
+.row-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; padding-block: 18px; border-bottom: 1px solid var(--line); text-align: left; width: 100%; align-items: start; }
+.row-item .cover { width: 64px; }
+.row-item .txt { min-width: 0; display: grid; gap: 6px; }
+.row-item .t { font-size: 22px; line-height: 1.1; color: var(--fg-strong); overflow-wrap: anywhere; }
+.row-item .side { display: grid; justify-items: end; align-content: space-between; height: 100%; gap: 8px; }
+.handle { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); }
+.pill { justify-self: start; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #5c5953; border-radius: 999px; padding: 3px 10px; font-family: var(--mono); font-size: 11px; color: var(--fg); }
+.take { font-style: italic; font-size: 16px; color: var(--fg); line-height: 1.3; }
+
+/* Avatars */
+.av { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 13px; flex: none; }
+.av.lg { width: 64px; height: 64px; font-size: 18px; }
+.av.sm { width: 24px; height: 24px; font-size: 9px; }
+
+/* Stars */
+.stars { display: inline-flex; gap: 2px; line-height: 1; font-family: "Apple Symbols", "Segoe UI Symbol", sans-serif; }
+.st { position: relative; display: inline-block; color: #4a4741; }
+.st i { position: absolute; left: 0; top: 0; overflow: hidden; color: var(--accent); font-style: normal; white-space: nowrap; }
+.stars.s { font-size: 13px; }
+.stars.m { font-size: 18px; }
+.rate { display: inline-flex; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.rate .st { font-size: 34px; width: 44px; height: 44px; display: grid; place-items: center; }
+.rate .st i { width: 0; height: 44px; display: grid; place-items: center start; }
+.rate .st i span { width: 44px; text-align: center; display: inline-block; }
+
+/* Carousel */
+.carousel { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: none; }
+.carousel::-webkit-scrollbar { display: none; }
+.card { scroll-snap-align: start; flex: 0 0 78%; max-width: 300px; text-align: left; display: grid; gap: 10px; }
+.card .sub { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+.tile { text-align: left; display: grid; gap: 8px; min-width: 0; }
+.tile .t { font-size: 19px; line-height: 1.1; color: var(--fg-strong); overflow-wrap: anywhere; }
+
+/* Inputs */
+.field { display: grid; gap: 8px; }
+.input { width: 100%; background: var(--surface); border: 1px solid #3a3835; padding: 14px 16px; font-family: var(--mono); font-size: 14px; letter-spacing: .06em; border-radius: 0; }
+.input::placeholder { color: #77736b; }
+textarea.input { min-height: 84px; resize: vertical; font-family: var(--serif); font-size: 18px; letter-spacing: 0; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid #5c5953; }
+.btn.small { min-height: 36px; padding: 0 14px; font-size: 11px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.linkbtn { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+
+/* Stats */
+.big { font-family: var(--serif); font-size: 84px; line-height: .9; color: var(--fg-strong); }
+.bar-row { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; text-align: left; width: 100%; }
+.bar-row .cover { width: 44px; }
+.bar-row .meta { display: grid; gap: 6px; min-width: 0; }
+.bar-row .name { display: flex; justify-content: space-between; gap: 10px; font-size: 18px; color: var(--fg-strong); }
+.bar-row .name span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { height: 3px; background: var(--line); }
+.bar > div { height: 100%; background: var(--fg); }
+.bar.acc > div { background: var(--accent); }
+.gap-row { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding-block: 14px; border-bottom: 1px solid var(--line); text-align: left; width: 100%; }
+.gap-row .cover { width: 56px; }
+.vs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--fg); }
+.tag { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; background: var(--raised); color: var(--accent); }
+
+/* Friends */
+.friend { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); width: 100%; text-align: left; }
+.friend .nm { font-size: 21px; color: var(--fg-strong); }
+.friend .np { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.friend .np span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; flex: none; }
+.eq i { width: 2px; background: var(--accent); animation: eq 1s infinite ease-in-out; }
+.eq i:nth-child(2) { animation-delay: -.4s; } .eq i:nth-child(3) { animation-delay: -.7s; }
+@keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+.pct { font-family: var(--mono); font-size: 13px; color: var(--fg); text-align: right; }
+
+/* LIVE bar + tabs */
+.live { flex: none; display: grid; grid-template-columns: auto 1fr 64px; align-items: center; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); background: var(--surface); text-align: left; width: auto; }
+.live .now { font-size: 19px; color: var(--fg-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live .prog { height: 2px; background: #3a3835; }
+.live .prog > div { height: 100%; background: var(--fg); width: 0; }
+.tabs { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--bg); }
+.tab { min-height: 60px; display: grid; place-items: center; align-content: center; gap: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; color: #85817a; }
+.tab::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+.tab[aria-selected="true"] { color: var(--fg-strong); }
+.tab[aria-selected="true"]::before { background: var(--accent); }
+
+/* Sheets */
+.scrim-bg { position: absolute; inset: 0; background: rgba(0,0,0,.6); z-index: 20; animation: fade .2s both; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 92%; background: var(--bg); border-top: 1px solid var(--line); z-index: 21; display: flex; flex-direction: column; animation: up .28s cubic-bezier(.2,.8,.2,1) both; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--gr) 10px var(--gl); border-bottom: 1px solid var(--line); flex: none; }
+.sheet-body { overflow-y: auto; padding: 0 var(--gr) 32px var(--gl); display: grid; gap: 0; align-content: start; }
+.close { min-width: 44px; min-height: 44px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--fg); }
+@keyframes up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.album-head { display: grid; gap: 16px; padding-top: 20px; }
+.album-head .cover { width: 100%; }
+.album-head h2 { font-weight: 400; font-size: 36px; line-height: 1; margin: 0; color: var(--fg-strong); text-wrap: balance; }
+
+.toast { position: absolute; left: 50%; bottom: 140px; transform: translateX(-50%); background: var(--fg-strong); color: #141414; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; padding: 12px 16px; z-index: 40; white-space: nowrap; animation: rise .25s both; }
+
+/* Onboarding */
+.onboard { position: absolute; inset: 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; justify-content: space-between; padding: 40px var(--gr) 40px var(--gl); }
+.onboard h1 { font-weight: 400; font-size: 56px; line-height: .98; margin: 18px 0 0; color: var(--fg-strong); text-wrap: balance; }
+.onboard .wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; opacity: .9; }
+.onboard p { font-size: 19px; line-height: 1.4; color: var(--fg); max-width: 32ch; margin: 18px 0 0; }
+.loadline { height: 2px; background: #3a3835; overflow: hidden; }
+.loadline div { height: 100%; width: 0; background: var(--accent); transition: width 1.1s ease; }
+
+.empty { padding: 28px 0; display: grid; gap: 14px; justify-items: start; }
+.empty p { margin: 0; font-size: 20px; line-height: 1.3; color: var(--fg); max-width: 30ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="app" id="app">
+  <header class="top bleed" id="top"></header>
+  <main class="bleed" id="main" tabindex="-1"></main>
+  <button class="live bleed" id="live" aria-label="Share what you're listening to">
+    <span class="label">Live</span>
+    <span class="now" id="liveNow"></span>
+    <span class="prog" aria-hidden="true"><div id="liveProg"></div></span>
+  </button>
+  <nav class="tabs bleed" role="tablist" aria-label="Sections" id="tabs"></nav>
+</div>
+
+<script>
+(() => {
+  // ---------- Data (demo) ----------
+  const A = {
+    dttg: { t: "DON'T TAP THE GLASS", a: "Tyler, The Creator", y: 2025, tr: ["Sugar On My Tongue", "Big Poe"] },
+    kida: { t: "Kid A", a: "Radiohead", y: 2000, tr: ["Everything In Its Right Place", "Idioteque"] },
+    inrainbows: { t: "In Rainbows", a: "Radiohead", y: 2007, tr: ["Weird Fishes/Arpeggi", "Reckoner"] },
+    sos: { t: "SOS", a: "SZA", y: 2022, tr: ["Kill Bill", "Snooze"] },
+    ctrl: { t: "Ctrl", a: "SZA", y: 2017, tr: ["Love Galore", "The Weekend"] },
+    chroma: { t: "CHROMAKOPIA", a: "Tyler, The Creator", y: 2024, tr: ["Noid", "Darling, I"] },
+    gnx: { t: "GNX", a: "Kendrick Lamar", y: 2024, tr: ["luther", "squabble up"] },
+    charm: { t: "Charm", a: "Clairo", y: 2024, tr: ["Sexy to Someone", "Juna"] },
+    overload: { t: "The Overload", a: "Yard Act", y: 2022, tr: ["The Overload", "Payday"] },
+    promises: { t: "Promises", a: "Floating Points & Pharoah Sanders", y: 2021, tr: ["Movement 6"] },
+    hmhas: { t: "HIT ME HARD AND SOFT", a: "Billie Eilish", y: 2024, tr: ["BIRDS OF A FEATHER", "LUNCH"] },
+    gemini: { t: "Gemini Rights", a: "Steve Lacy", y: 2022, tr: ["Bad Habit", "Static"] },
+    lonerism: { t: "Lonerism", a: "Tame Impala", y: 2012, tr: ["Feels Like We Only Go Backwards"] },
+    bewitched: { t: "Bewitched", a: "Laufey", y: 2023, tr: ["From The Start"] },
+    alligator: { t: "Alligator Bites Never Heal", a: "Doechii", y: 2024, tr: ["DENIAL IS A RIVER"] },
+    sns: { t: "Short n' Sweet", a: "Sabrina Carpenter", y: 2024, tr: ["Espresso", "Please Please Please"] },
+    swag: { t: "SWAG", a: "Justin Bieber", y: 2025, tr: ["DAISIES"] },
+  };
+  const FRIDAY = "dttg";
+
+  // lib: album -> [plays this month, rating or null, take]
+  const PEOPLE = {
+    julian: { name: "Julian", ini: "JD", match: 82, live: ["inrainbows", 0], pick: ["inrainbows", 0], lib: {
+      dttg: [14, 4, "Big Poe is the best Tyler opener in years."], inrainbows: [48, 5, "No skips. Never."], kida: [22, 5], chroma: [31, 4],
+      gnx: [9, 3.5], overload: [17, 4], sns: [26, 2, "Ironically. Mostly."], lonerism: [12, 4.5] } },
+    maya: { name: "Maya", ini: "MS", match: 74, live: ["sos", 0], pick: ["sos", 0], lib: {
+      dttg: [6, 3, "Fun, but forgettable after side A."], sos: [64, 4.5, "Still in rotation two years later."], ctrl: [40, 5], hmhas: [29, 4],
+      charm: [33, 4.5], bewitched: [18, 3.5], gemini: [11, 3], swag: [19, 1.5, "Why do I keep playing this."] } },
+    ryo: { name: "Ryosuke", ini: "RK", match: 68, last: "2H AGO", pick: ["alligator", 0], lib: {
+      dttg: [21, 5, "Album of the year. Fight me."], gnx: [44, 4.5], chroma: [27, 4], alligator: [38, 4.5], promises: [12, 5], kida: [9, 4], gemini: [15, 3.5] } },
+    aris: { name: "Aris", ini: "AV", match: 91, live: ["charm", 0], pick: ["charm", 1], lib: {
+      dttg: [11, 4], charm: [52, 5, "Juna is a perfect song."], kida: [30, 5], inrainbows: [25, 5], promises: [18, 4.5], lonerism: [20, 4], bewitched: [7, 2.5] } },
+    sophie: { name: "Sophie", ini: "SL", match: 59, last: "1H AGO", pick: ["sns", 1], lib: {
+      sns: [71, 4, "Espresso walked so the rest could run."], hmhas: [45, 4.5], bewitched: [36, 4.5], swag: [22, 2.5], sos: [30, 4], charm: [8, 3] } },
+    thomas: { name: "Thomas", ini: "TB", match: 77, live: ["overload", 0], pick: ["lonerism", 0], lib: {
+      overload: [39, 4.5, "Best live band in the UK right now."], kida: [17, 4.5], lonerism: [33, 4], gnx: [12, 3], dttg: [3, null], promises: [6, null] } },
+    marcus: { name: "Marcus", ini: "MC", match: 64, last: "YESTERDAY", pick: ["gnx", 0], lib: { gnx: [51, 5, "Kendrick does not miss."], alligator: [29, 4], chroma: [19, 3.5] } },
+    priya: { name: "Priya", ini: "PN", match: 71, last: "3H AGO", pick: ["bewitched", 0], lib: { bewitched: [40, 5], charm: [25, 4], hmhas: [20, 4] } },
+  };
+  const DEFAULT_FOLLOW = ["julian", "maya", "ryo", "aris", "sophie", "thomas"];
+
+  const MY_LIB = { kida: [54, 5], inrainbows: [37, 5], charm: [22, 4], sns: [31, 2], overload: [6, null], gnx: [18, 4], sos: [27, 3.5],
+    promises: [2, 4.5], lonerism: [14, null], chroma: [11, null], dttg: [0, null], gemini: [9, null], hmhas: [4, null] };
+
+  const SEED_FEED = [
+    { who: "thomas", type: "share", album: "overload", track: "The Overload", withWho: "aris", m: 2 },
+    { who: "ryo", type: "rate", album: "dttg", m: 9 },
+    { who: "maya", type: "repeat", album: "sos", plays: 12, m: 14 },
+    { who: "aris", type: "rate", album: "charm", m: 38 },
+    { who: "sophie", type: "share", album: "sns", track: "Espresso", m: 60 },
+    { who: "julian", type: "rate", album: "dttg", m: 95 },
+    { who: "maya", type: "rate", album: "swag", m: 130 },
+    { who: "julian", type: "repeat", album: "inrainbows", plays: 9, m: 180 },
+    { who: "thomas", type: "rate", album: "overload", m: 240 },
+    { who: "ryo", type: "share", album: "gnx", track: "luther", m: 300 },
+  ];
+  const LIVE_QUEUE = [["kida", 0, 251], ["gemini", 0, 232], ["charm", 0, 198], ["inrainbows", 0, 318]];
+
+  // ---------- State ----------
+  const KEY = "wavelength.v1";
+  const fresh = () => ({ connected: false, ratings: {}, shares: [], following: DEFAULT_FOLLOW.slice(), extraPlays: {}, tab: "feed" });
+  let S = fresh();
+  try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  const myPlays = k => (MY_LIB[k] ? MY_LIB[k][0] : 0) + (S.extraPlays[k] || 0);
+  const myRating = k => (k in S.ratings ? S.ratings[k].r : (MY_LIB[k] ? MY_LIB[k][1] : null));
+  const myReview = k => (S.ratings[k] && S.ratings[k].review) || "";
+  const follows = h => S.following.includes(h);
+  const circle = () => S.following.filter(h => PEOPLE[h]);
+
+  // ---------- Helpers ----------
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const initials = t => t.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  const hue = k => [...k].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+  const cover = (k, cls = "") => {
+    const al = A[k];
+    return `<div class="cover ${cls}" style="background:linear-gradient(135deg,hsl(${hue(k)} 28% 26%),hsl(${(hue(k) + 50) % 360} 22% 14%))">
+      <span class="fallback" aria-hidden="true">${esc(initials(al.t))}</span>
+      <img src="covers/${k}.jpg" alt="${esc(al.t)} by ${esc(al.a)}" loading="lazy" onerror="this.remove()"></div>`;
+  };
+  const stars = (v, size = "s") => {
+    let h = `<span class="stars ${size}" aria-label="${v} out of 5 stars">`;
+    for (let i = 1; i <= 5; i++) { const f = Math.max(0, Math.min(1, v - (i - 1))) * 100; h += `<span class="st">★<i style="width:${f}%">★</i></span>`; }
+    return h + "</span>";
+  };
+  const fmtR = r => (r % 1 ? r.toFixed(1) : String(r));
+  const ago = m => (m < 1 ? "NOW" : m < 60 ? `${Math.round(m)}M AGO` : m < 1440 ? `${Math.round(m / 60)}H AGO` : `${Math.round(m / 1440)}D AGO`);
+  const clock = () => new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false });
+  let toastT;
+  const toast = msg => {
+    document.querySelectorAll(".toast").forEach(t => t.remove());
+    const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+    $("#app").appendChild(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2200);
+  };
+
+  // Rating input: 5 stars, half steps, tap/drag, arrow keys.
+  function rateWidget(k, onChange) {
+    const wrap = document.createElement("div");
+    wrap.className = "rate"; wrap.tabIndex = 0;
+    wrap.setAttribute("role", "slider"); wrap.setAttribute("aria-label", `Your rating for ${A[k].t}`);
+    wrap.setAttribute("aria-valuemin", "0"); wrap.setAttribute("aria-valuemax", "5");
+    for (let i = 0; i < 5; i++) wrap.insertAdjacentHTML("beforeend", `<span class="st">★<i><span>★</span></i></span>`);
+    let v = myRating(k) || 0;
+    const paint = val => {
+      [...wrap.children].forEach((s, i) => { s.querySelector("i").style.width = Math.max(0, Math.min(1, val - i)) * 100 + "%"; });
+      wrap.setAttribute("aria-valuenow", val); wrap.setAttribute("aria-valuetext", val ? `${fmtR(val)} stars` : "Not rated");
+    };
+    const at = x => { const r = wrap.getBoundingClientRect(); return Math.max(.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
+    let down = false, start = 0, moved = false;
+    wrap.addEventListener("pointerdown", e => { down = true; moved = false; start = v; wrap.setPointerCapture(e.pointerId); paint(at(e.clientX)); });
+    wrap.addEventListener("pointermove", e => { if (down) { moved = true; paint(at(e.clientX)); } });
+    wrap.addEventListener("pointerup", e => {
+      if (!down) return; down = false;
+      let nv = at(e.clientX);
+      if (!moved && nv === start) nv = 0; // tap current value again to clear
+      v = nv; paint(v); onChange(v);
+    });
+    wrap.addEventListener("pointercancel", () => { down = false; paint(v); });
+    wrap.addEventListener("keydown", e => {
+      const d = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5 }[e.key];
+      if (d === undefined) return; e.preventDefault();
+      v = Math.max(0, Math.min(5, v + d)); paint(v); onChange(v);
+    });
+    paint(v);
+    return wrap;
+  }
+
+  function setRating(k, r) {
+    const prev = S.ratings[k] || {};
+    if (!r) { S.ratings[k] = { r: null, review: prev.review || "", at: Date.now() }; toast("Rating cleared"); }
+    else { S.ratings[k] = { r, review: prev.review || "", at: Date.now() }; toast(`Rated ${fmtR(r)} · saved`); }
+    save();
+  }
+
+  // ---------- Header / tabs ----------
+  const TABS = [["feed", "Feed", "Recent Waves"], ["explore", "Explore", "Discover"], ["stats", "Stats", "Your Frequency"], ["friends", "Friends", "Your Circle"]];
+  function renderTop() {
+    const t = TABS.find(x => x[0] === S.tab);
+    $("#top").innerHTML = `<div><div class="label">Wavelength</div><h1>${t[2]}</h1></div><div class="meta tnum">SLO / ${clock()}</div>`;
+  }
+  function renderTabs() {
+    $("#tabs").innerHTML = TABS.map(([id, label]) =>
+      `<button class="tab" role="tab" id="tab-${id}" aria-selected="${S.tab === id}" aria-controls="main" data-tab="${id}">${label.toUpperCase()}</button>`).join("");
+  }
+  $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
+  $("#tabs").addEventListener("keydown", e => {
+    const i = TABS.findIndex(t => t[0] === S.tab);
+    if (e.key === "ArrowRight") go(TABS[(i + 1) % 4][0], true);
+    if (e.key === "ArrowLeft") go(TABS[(i + 3) % 4][0], true);
+  });
+  function go(tab, focusTab) {
+    S.tab = tab; save(); render(); $("#main").scrollTop = 0;
+    if (focusTab) $(`#tab-${tab}`).focus();
+  }
+
+  // ---------- Feed ----------
+  function feedItems() {
+    const mine = S.shares.map(s => ({ ...s, who: "you", m: (Date.now() - s.at) / 60000 }));
+    const myRates = Object.entries(S.ratings).filter(([, v]) => v.r).map(([k, v]) => ({ who: "you", type: "rate", album: k, m: (Date.now() - v.at) / 60000 }));
+    const theirs = SEED_FEED.filter(f => follows(f.who));
+    return [...mine, ...myRates, ...theirs].sort((a, b) => a.m - b.m);
+  }
+  function rowHTML(f) {
+    const al = A[f.album], who = f.who === "you" ? "you" : f.who;
+    let title = al.t, line3 = "";
+    if (f.type === "share") {
+      title = f.track;
+      line3 = f.withWho ? `<span class="pill">Listening with ${esc(PEOPLE[f.withWho].name)}</span>`
+        : f.caption ? `<span class="take">“${esc(f.caption)}”</span>` : `<span class="pill">Shared a song</span>`;
+    } else if (f.type === "rate") {
+      const r = who === "you" ? myRating(f.album) : PEOPLE[who].lib[f.album][1];
+      const take = who === "you" ? myReview(f.album) : PEOPLE[who].lib[f.album][2];
+      const hidden = f.album === FRIDAY && who !== "you" && !myRating(FRIDAY);
+      line3 = hidden ? `<span class="pill">Rating hidden · rate to reveal</span>`
+        : `<span>${stars(r || 0)}</span>${take ? `<span class="take">“${esc(take)}”</span>` : ""}`;
+    } else if (f.type === "repeat") {
+      line3 = `<span class="pill">On repeat · ${f.plays} plays this week</span>`;
+    }
+    return `<button class="row-item" data-album="${f.album}">
+      ${cover(f.album)}
+      <span class="txt"><span class="t">${esc(title)}</span><span class="label">${esc(f.type === "share" ? al.a : al.a)}</span>${line3}</span>
+      <span class="side"><span class="handle">@${who === "you" ? "you" : esc(who)}</span><span class="label tnum">${ago(f.m)}</span></span>
+    </button>`;
+  }
+  function renderFeed(main) {
+    const al = A[FRIDAY], mine = myRating(FRIDAY);
+    const raters = circle().filter(h => PEOPLE[h].lib[FRIDAY] && PEOPLE[h].lib[FRIDAY][1]);
+    const totalPlays = Object.keys(MY_LIB).reduce((s, k) => s + myPlays(k), 0);
+    const rated = Object.keys(A).filter(k => myRating(k)).length;
+    const items = feedItems();
+
+    main.innerHTML = `
+      <section class="hero" aria-label="New Friday release">
+        <button class="hero-btn" data-album="${FRIDAY}">
+          <div class="cover scrim" style="width:100%">${cover(FRIDAY).replace(/^<div class="cover "[^>]*>|<\/div>$/g, "")}
+            <div class="over"><span class="label">New Friday · Oct 24</span><span class="ttl">${esc(al.t)}</span></div>
+          </div>
+        </button>
+        <div class="hero-body">
+          <div class="row"><span class="label">${esc(al.a)}</span><span class="label">${mine ? "Your rating" : "Rate to reveal"}</span></div>
+          <div class="row" id="heroRate"></div>
+          <div id="heroReveal"></div>
+        </div>
+      </section>
+      <div class="strip">
+        <div><span class="label">Plays</span><b class="tnum">${totalPlays}</b></div>
+        <div><span class="label">Mutuals</span><b class="tnum">${circle().length}</b></div>
+        <div><span class="label">Rated</span><b class="tnum">${rated}</b></div>
+      </div>
+      <section class="section" aria-label="Friend activity">
+        <div class="sec-head"><span class="label">Frequency</span><span class="rule"></span></div>
+        <div class="rows">${items.length ? items.map(rowHTML).join("") : `
+          <div class="empty"><p>Your friends are quiet. Share what you’re playing to start the feed.</p>
+          <button class="btn" data-action="share">Share now playing</button></div>`}</div>
+      </section>`;
+
+    const holder = $("#heroRate");
+    holder.appendChild(rateWidget(FRIDAY, v => { setRating(FRIDAY, v); render(); }));
+    holder.insertAdjacentHTML("beforeend", `<span class="label tnum">${mine ? fmtR(mine) + " / 5" : raters.length + " friends rated"}</span>`);
+    const rev = $("#heroReveal");
+    if (mine) {
+      const avg = raters.reduce((s, h) => s + PEOPLE[h].lib[FRIDAY][1], 0) / (raters.length || 1);
+      rev.innerHTML = `<div class="reveal">${raters.map((h, i) =>
+        `<span class="chip" style="animation-delay:${i * 70}ms"><span class="av sm">${PEOPLE[h].ini}</span>${PEOPLE[h].name} ${fmtR(PEOPLE[h].lib[FRIDAY][1])}</span>`).join("")}</div>
+        <p class="label" style="margin:12px 0 0">Circle average ${avg.toFixed(1)} · you’re ${mine > avg ? "above" : mine < avg ? "below" : "right on"} it</p>`;
+    } else if (raters.length) {
+      rev.innerHTML = `<div class="locked"><span class="dots">${raters.map(h => `<span class="av">${PEOPLE[h].ini}</span>`).join("")}</span>
+        <span class="label" style="margin-left:10px">Ratings hidden until you rate</span></div>`;
+    }
+  }
+
+  // ---------- Explore ----------
+  let query = "";
+  function renderExplore(main) {
+    const c = circle();
+    const trending = Object.keys(A).map(k => ({ k, plays: c.reduce((s, h) => s + ((PEOPLE[h].lib[k] || [0])[0]), 0), n: c.filter(h => PEOPLE[h].lib[k]).length }))
+      .filter(x => x.plays).sort((a, b) => b.plays - a.plays).slice(0, 6);
+    const avgOf = k => { const rs = c.map(h => (PEOPLE[h].lib[k] || [])[1]).filter(Boolean); const m = myRating(k); if (m) rs.push(m); return rs.length >= 2 ? rs.reduce((a, b) => a + b, 0) / rs.length : 0; };
+    const top = Object.keys(A).filter(k => k !== FRIDAY || myRating(FRIDAY)).map(k => ({ k, avg: avgOf(k) })).filter(x => x.avg).sort((a, b) => b.avg - a.avg).slice(0, 6);
+
+    main.innerHTML = `
+      <div class="section" style="padding-top:22px">
+        <div class="field"><label class="label" for="q">Search artists, albums, friends</label>
+        <input class="input" id="q" type="search" autocomplete="off" placeholder="Try “Radiohead” or “Maya”" value="${esc(query)}"></div>
+      </div>
+      <div id="results"></div>
+      <div id="browse">
+        <section class="section">
+          <div class="sec-head"><span class="label" style="color:var(--fg)">Trending in your circle</span><span class="label">${c.length} friends</span></div>
+          <div class="carousel bleed" style="scroll-padding-left:var(--gl)">${trending.length ? trending.map((x, i) => `
+            <button class="card" data-album="${x.k}">
+              <div class="cover scrim">${cover(x.k).replace(/^<div class="cover "[^>]*>|<\/div>$/g, "")}
+                <div class="over"><span class="label">${i === 0 ? "Top album" : x.k === FRIDAY ? "Rising" : "#" + (i + 1)}</span><span class="ttl">${esc(A[x.k].t)}</span></div></div>
+              <span class="sub tnum">${esc(A[x.k].a.toUpperCase())} · ${x.plays} PLAYS · ${x.n} FRIENDS</span>
+            </button>`).join("") : `<p class="label">Follow friends to see what’s trending.</p>`}</div>
+        </section>
+        <section class="section">
+          <div class="sec-head"><span class="label" style="color:var(--fg)">Friend picks</span></div>
+          <div class="rows">${c.map(h => { const p = PEOPLE[h], [k, ti] = p.pick; return `
+            <button class="friend" data-album="${k}">
+              <span class="av">${p.ini}</span>
+              <span style="min-width:0;display:grid;gap:4px"><span class="nm">${esc(A[k].tr[ti])}</span><span class="label">Picked by ${esc(p.name)}</span></span>
+              <span class="label tnum">${p.lib[k][0]} listens</span>
+            </button>`; }).join("")}</div>
+        </section>
+        <section class="section">
+          <div class="sec-head"><span class="label" style="color:var(--fg)">Highest rated this week</span></div>
+          <div class="grid2">${top.map(x => `
+            <button class="tile" data-album="${x.k}">${cover(x.k)}
+              <span class="t">${esc(A[x.k].t)}</span>
+              <span style="display:flex;gap:8px;align-items:center">${stars(x.avg)}<span class="label tnum">${x.avg.toFixed(1)}</span></span>
+            </button>`).join("")}</div>
+        </section>
+      </div>`;
+    const q = $("#q");
+    q.addEventListener("input", () => { query = q.value; renderResults(); });
+    renderResults();
+  }
+  function renderResults() {
+    const q = query.trim().toLowerCase(), res = $("#results"), browse = $("#browse");
+    if (!q) { res.innerHTML = ""; browse.hidden = false; return; }
+    browse.hidden = true;
+    const albums = Object.keys(A).filter(k => (A[k].t + " " + A[k].a + " " + A[k].tr.join(" ")).toLowerCase().includes(q));
+    const people = Object.keys(PEOPLE).filter(h => (PEOPLE[h].name + " " + h).toLowerCase().includes(q));
+    if (!albums.length && !people.length) {
+      res.innerHTML = `<div class="empty"><p>Nothing for “${esc(query)}”. Try an artist, an album, or a friend’s name.</p></div>`; return;
+    }
+    res.innerHTML = `
+      ${people.length ? `<section class="section"><span class="label">Friends</span><div class="rows">${people.map(h => friendRow(h)).join("")}</div></section>` : ""}
+      ${albums.length ? `<section class="section"><span class="label">Albums</span><div class="rows">${albums.map(k => `
+        <button class="row-item" data-album="${k}">${cover(k)}
+          <span class="txt"><span class="t">${esc(A[k].t)}</span><span class="label">${esc(A[k].a)} · ${A[k].y}</span></span>
+          <span class="side">${myRating(k) ? stars(myRating(k)) : `<span class="label">Unrated</span>`}</span></button>`).join("")}</div></section>` : ""}`;
+  }
+
+  // ---------- Stats ----------
+  function renderStats(main) {
+    const ks = Object.keys(MY_LIB);
+    const minutes = ks.reduce((s, k) => s + myPlays(k), 0) * 9 + 31;
+    const albums = ks.map(k => ({ k, p: myPlays(k) })).filter(x => x.p).sort((a, b) => b.p - a.p).slice(0, 5);
+    const artists = {}; ks.forEach(k => { artists[A[k].a] = (artists[A[k].a] || 0) + myPlays(k); });
+    const topArtists = Object.entries(artists).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const maxA = albums[0] ? albums[0].p : 1, maxR = topArtists[0] ? topArtists[0][1] : 1;
+
+    // The wedge: where ratings and listening disagree.
+    const gapOf = (r, p) => (r && r <= 2.5 && p >= 15 ? "Hate-listening" : r && r >= 4.5 && p <= 3 ? "Rated, barely played" : null);
+    const mine = ks.map(k => ({ k, r: myRating(k), p: myPlays(k) })).map(x => ({ ...x, tag: gapOf(x.r, x.p) })).filter(x => x.tag);
+    const theirs = [];
+    circle().forEach(h => Object.entries(PEOPLE[h].lib).forEach(([k, [p, r]]) => { const tag = gapOf(r, p); if (tag && k !== FRIDAY) theirs.push({ h, k, p, r, tag }); }));
+
+    main.innerHTML = `
+      <section class="section" style="padding-top:28px;gap:10px">
+        <span class="label">Minutes this month</span>
+        <span class="big tnum">${minutes.toLocaleString()}</span>
+        <span class="label">Auto-tracked from Spotify · demo data</span>
+      </section>
+      <section class="section" aria-label="Rated versus played">
+        <div class="sec-head"><span class="label" style="color:var(--fg)">Rated vs played</span><span class="rule"></span></div>
+        <p class="take" style="margin:0;font-style:normal;color:var(--muted)">Where your stars and your plays disagree.</p>
+        <div class="rows">${mine.length ? mine.map(x => gapRow(x.k, "You", x.r, x.p, x.tag)).join("") :
+          `<div class="empty"><p>No gaps yet. Your ratings match your listening.</p></div>`}</div>
+        ${theirs.length ? `<span class="label" style="margin-top:10px">Your circle</span><div class="rows">${theirs.slice(0, 3).map(x => gapRow(x.k, PEOPLE[x.h].name, x.r, x.p, x.tag)).join("")}</div>` : ""}
+      </section>
+      <section class="section">
+        <div class="sec-head"><span class="label" style="color:var(--fg)">Top albums</span></div>
+        <div style="display:grid;gap:14px">${albums.map(x => `
+          <button class="bar-row" data-album="${x.k}">${cover(x.k)}
+            <span class="meta"><span class="name"><span>${esc(A[x.k].t)}</span><span class="label tnum">${x.p}</span></span>
+            <span class="bar"><div style="width:${(x.p / maxA) * 100}%"></div></span></span></button>`).join("")}</div>
+      </section>
+      <section class="section">
+        <div class="sec-head"><span class="label" style="color:var(--fg)">Top artists</span></div>
+        <div style="display:grid;gap:14px">${topArtists.map(([a, p]) => `
+          <div class="meta" style="display:grid;gap:6px"><span class="name" style="display:flex;justify-content:space-between;font-size:18px;color:var(--fg-strong)"><span>${esc(a)}</span><span class="label tnum">${p} plays</span></span>
+          <span class="bar"><div style="width:${(p / maxR) * 100}%"></div></span></div>`).join("")}</div>
+      </section>
+      <section class="section">
+        <div class="sec-head"><span class="label" style="color:var(--fg)">Taste match</span></div>
+        <div style="display:grid;gap:14px">${circle().sort((a, b) => PEOPLE[b].match - PEOPLE[a].match).map(h => `
+          <button class="bar-row" data-friend="${h}" style="grid-template-columns:44px 1fr"><span class="av">${PEOPLE[h].ini}</span>
+            <span class="meta"><span class="name"><span>${esc(PEOPLE[h].name)}</span><span class="label tnum">${PEOPLE[h].match}%</span></span>
+            <span class="bar acc"><div style="width:${PEOPLE[h].match}%"></div></span></span></button>`).join("")}</div>
+      </section>
+      <div style="padding-top:30px"><button class="linkbtn" data-action="reset">Reset demo</button></div>`;
+  }
+  const gapRow = (k, who, r, p, tag) => `
+    <button class="gap-row" data-album="${k}">${cover(k)}
+      <span style="display:grid;gap:6px;min-width:0"><span style="font-size:20px;color:var(--fg-strong)">${esc(A[k].t)}</span>
+      <span class="vs"><span class="label" style="color:var(--fg)">${esc(who)}</span>${stars(r)}<span class="tnum">${p}× played</span><span class="tag">${tag}</span></span></span>
+    </button>`;
+
+  // ---------- Friends ----------
+  const nowLine = h => {
+    const p = PEOPLE[h];
+    if (p.live) return `<span class="np"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(A[p.live[0]].tr[p.live[1]])} · ${esc(A[p.live[0]].a)}</span></span>`;
+    return `<span class="np"><span>Last played ${p.last.toLowerCase()}</span></span>`;
+  };
+  const friendRow = h => `
+    <button class="friend" data-friend="${h}"><span class="av">${PEOPLE[h].ini}</span>
+      <span style="min-width:0;display:grid;gap:4px"><span class="nm">${esc(PEOPLE[h].name)}</span>${nowLine(h)}</span>
+      <span class="pct tnum">${PEOPLE[h].match}%<br><span class="label">match</span></span></button>`;
+  function renderFriends(main) {
+    const c = circle(), live = c.filter(h => PEOPLE[h].live), idle = c.filter(h => !PEOPLE[h].live);
+    const sugg = Object.keys(PEOPLE).filter(h => !follows(h));
+    main.innerHTML = `
+      ${c.length ? `
+      <section class="section" style="padding-top:22px">
+        <div class="sec-head"><span class="label" style="color:var(--fg)">Listening now</span><span class="label tnum">${live.length} live</span></div>
+        <div class="rows">${live.map(friendRow).join("") || `<p class="label">Nobody is live right now.</p>`}</div>
+      </section>
+      ${idle.length ? `<section class="section"><span class="label" style="color:var(--fg)">Recently</span><div class="rows">${idle.map(friendRow).join("")}</div></section>` : ""}` : `
+      <div class="empty" style="padding-top:34px"><p>Follow friends to see their waves, ratings, and taste match.</p></div>`}
+      ${sugg.length ? `<section class="section"><span class="label" style="color:var(--fg)">Suggested for you</span><div class="rows">${sugg.map(h => `
+        <div class="friend"><span class="av">${PEOPLE[h].ini}</span>
+          <button style="min-width:0;display:grid;gap:4px;text-align:left" data-friend="${h}"><span class="nm">${esc(PEOPLE[h].name)}</span><span class="label">${PEOPLE[h].match}% match · ${Object.keys(PEOPLE[h].lib).length} albums rated</span></button>
+          <button class="btn small" data-follow="${h}">Follow</button></div>`).join("")}</div></section>` : ""}
+      <section class="section">
+        <span class="label" style="color:var(--fg)">Bring your group chat</span>
+        <div class="field"><label class="label" for="invite">Invite link</label>
+          <div style="display:flex;gap:8px"><input class="input" id="invite" readonly value="wavelength.fm/join/slo-friday"><button class="btn small" data-action="copy">Copy</button></div></div>
+      </section>`;
+  }
+
+  // ---------- Sheets ----------
+  let lastFocus = null;
+  function openSheet(html, label, after) {
+    closeSheet(true);
+    lastFocus = document.activeElement;
+    const app = $("#app");
+    app.insertAdjacentHTML("beforeend", `<div class="scrim-bg" data-action="close"></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}">
+        <div class="sheet-head"><span class="label">${esc(label)}</span><button class="close" data-action="close" aria-label="Close">CLOSE</button></div>
+        <div class="sheet-body">${html}</div></div>`);
+    const sheet = $(".sheet");
+    if (after) after(sheet);
+    sheet.querySelector(".close").focus();
+  }
+  function closeSheet(silent) {
+    document.querySelectorAll(".scrim-bg,.sheet").forEach(n => n.remove());
+    if (!silent && lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  document.addEventListener("keydown", e => {
+    const sheet = $(".sheet"); if (!sheet) return;
+    if (e.key === "Escape") { closeSheet(); return; }
+    if (e.key === "Tab") {
+      const f = [...sheet.querySelectorAll("button,input,textarea,[tabindex='0']")];
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  function openAlbum(k) {
+    const al = A[k], mine = myRating(k);
+    const ppl = Object.keys(PEOPLE).filter(h => follows(h) && PEOPLE[h].lib[k]);
+    const locked = k === FRIDAY && !mine;
+    const html = `
+      <div class="album-head">${cover(k)}
+        <div style="display:grid;gap:8px"><h2>${esc(al.t)}</h2><span class="label">${esc(al.a)} · ${al.y} · you played ${myPlays(k)}×</span></div>
+      </div>
+      <section class="section" style="padding-top:24px">
+        <span class="label" style="color:var(--fg)">Your rating</span>
+        <div id="sheetRate" style="display:flex;align-items:center;gap:12px"></div>
+        <div class="field"><label class="label" for="review">Your take (optional)</label>
+          <textarea class="input" id="review" maxlength="200" placeholder="One line. Make it arguable.">${esc(myReview(k))}</textarea></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" data-action="save-review" data-k="${k}">Save take</button>
+          <button class="btn ghost" data-action="share-album" data-k="${k}">Share to feed</button>
+        </div>
+      </section>
+      <section class="section">
+        <span class="label" style="color:var(--fg)">Friends · rating and plays</span>
+        <div class="rows">${ppl.length ? ppl.map(h => { const [p, r, t] = PEOPLE[h].lib[k]; return `
+          <div class="friend" style="align-items:start"><span class="av">${PEOPLE[h].ini}</span>
+            <span style="display:grid;gap:6px;min-width:0"><span class="nm">${esc(PEOPLE[h].name)}</span>
+              ${locked ? `<span class="label">Rate it to reveal</span>` : `<span style="display:flex;gap:8px;align-items:center">${r ? stars(r, "m") : `<span class="label">Not rated</span>`}</span>${t ? `<span class="take">“${esc(t)}”</span>` : ""}`}</span>
+            <span class="label tnum" style="text-align:right">${p}×<br>played</span></div>`; }).join("") :
+          `<div class="empty"><p>None of your friends have played this yet. Share it and be first.</p></div>`}</div>
+      </section>`;
+    openSheet(html, "Album", sheet => {
+      const box = sheet.querySelector("#sheetRate");
+      const lbl = document.createElement("span"); lbl.className = "label tnum"; lbl.textContent = mine ? fmtR(mine) + " / 5" : "Tap to rate";
+      box.appendChild(rateWidget(k, v => {
+        setRating(k, v); lbl.textContent = v ? fmtR(v) + " / 5" : "Tap to rate";
+        render(); if (k === FRIDAY) openAlbum(k);
+      }));
+      box.appendChild(lbl);
+    });
+  }
+
+  function openFriend(h) {
+    const p = PEOPLE[h], lib = Object.entries(p.lib);
+    const topA = lib.slice().sort((a, b) => b[1][0] - a[1][0]).slice(0, 6);
+    const shared = lib.filter(([k, [, r]]) => r && myRating(k) && k !== FRIDAY);
+    const html = `
+      <div style="display:flex;gap:16px;align-items:center;padding-top:20px">
+        <span class="av lg">${p.ini}</span>
+        <div style="display:grid;gap:6px;min-width:0"><h2 style="font-weight:400;font-size:34px;margin:0;color:var(--fg-strong)">${esc(p.name)}</h2>
+          <span class="label">@${h} · ${p.match}% taste match</span></div>
+      </div>
+      <div style="padding-top:14px">${nowLine(h)}</div>
+      <div style="padding-top:16px"><button class="btn ${follows(h) ? "ghost" : ""}" data-follow="${h}">${follows(h) ? "Following ✓" : "Follow"}</button></div>
+      <section class="section"><span class="label" style="color:var(--fg)">Most played</span>
+        <div class="carousel bleed" style="scroll-padding-left:var(--gl)">${topA.map(([k, [pl]]) => `
+          <button class="card" style="flex-basis:40%" data-album="${k}">${cover(k)}<span class="sub tnum">${pl} PLAYS</span></button>`).join("")}</div></section>
+      <section class="section"><span class="label" style="color:var(--fg)">Shared albums · you vs ${esc(p.name)}</span>
+        <div class="rows">${shared.length ? shared.map(([k, [, r]]) => `
+          <button class="gap-row" data-album="${k}">${cover(k)}
+            <span style="display:grid;gap:6px"><span style="font-size:19px;color:var(--fg-strong)">${esc(A[k].t)}</span>
+            <span class="vs"><span class="label">You</span>${stars(myRating(k))}</span>
+            <span class="vs"><span class="label">${esc(p.name)}</span>${stars(r)}</span></span></button>`).join("") :
+          `<div class="empty"><p>No albums you’ve both rated yet.</p></div>`}</div></section>`;
+    openSheet(html, "Friend");
+  }
+
+  // ---------- LIVE bar + share ----------
+  let liveIdx = 0, liveT = 0;
+  const liveTrack = () => LIVE_QUEUE[liveIdx];
+  function paintLive() {
+    const [k, ti, dur] = liveTrack();
+    $("#liveNow").textContent = A[k].tr[ti];
+    $("#liveProg").style.width = (liveT / dur) * 100 + "%";
+  }
+  setInterval(() => {
+    liveT += 1;
+    const [k, , dur] = liveTrack();
+    if (liveT >= dur) { liveT = 0; S.extraPlays[k] = (S.extraPlays[k] || 0) + 1; save(); liveIdx = (liveIdx + 1) % LIVE_QUEUE.length; }
+    paintLive();
+  }, 1000);
+  setInterval(() => { if (S.connected) renderTop(); }, 30000);
+  $("#live").addEventListener("click", () => openShare());
+
+  function openShare(albumKey) {
+    const [lk, lti] = liveTrack();
+    const k = albumKey || lk, track = albumKey ? A[k].t : A[k].tr[lti];
+    openSheet(`
+      <div style="display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding-top:20px">${cover(k)}
+        <div style="display:grid;gap:6px;min-width:0"><span style="font-size:24px;color:var(--fg-strong)">${esc(track)}</span><span class="label">${esc(A[k].a)}</span></div></div>
+      <section class="section" style="padding-top:22px">
+        <div class="field"><label class="label" for="cap">Caption (optional)</label>
+          <textarea class="input" id="cap" maxlength="140" placeholder="Why should they press play?"></textarea></div>
+        <button class="btn" data-action="post" data-k="${k}" data-track="${esc(track)}">Post to feed</button>
+      </section>`, albumKey ? "Share album" : "Share what you’re playing");
+  }
+
+  // ---------- Global clicks ----------
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-action],[data-album],[data-friend],[data-follow]");
+    if (!t) return;
+    const act = t.dataset.action;
+    if (t.dataset.follow) {
+      const h = t.dataset.follow;
+      S.following = follows(h) ? S.following.filter(x => x !== h) : [...S.following, h]; save();
+      toast(follows(h) ? `Following ${PEOPLE[h].name}` : `Unfollowed ${PEOPLE[h].name}`);
+      render(); if ($(".sheet")) openFriend(h); return;
+    }
+    if (act === "close") return closeSheet();
+    if (act === "share") return openShare();
+    if (act === "share-album") return openShare(t.dataset.k);
+    if (act === "post") {
+      const cap = ($("#cap") || {}).value || "";
+      S.shares.push({ type: "share", album: t.dataset.k, track: t.dataset.track, caption: cap.trim(), at: Date.now() }); save();
+      closeSheet(); go("feed"); toast("Posted to feed"); return;
+    }
+    if (act === "save-review") {
+      const k = t.dataset.k, cur = S.ratings[k] || { r: myRating(k), at: Date.now() };
+      S.ratings[k] = { ...cur, review: $("#review").value.trim() }; save(); toast("Take saved"); render(); return;
+    }
+    if (act === "copy") {
+      const inp = $("#invite");
+      const done = () => toast("Invite link copied");
+      try { navigator.clipboard.writeText(inp.value).then(done, () => { inp.select(); toast("Selected. Copy it manually"); }); }
+      catch (err) { inp.select(); }
+      return;
+    }
+    if (act === "reset") { S = fresh(); save(); closeSheet(true); boot(); return; }
+    if (t.dataset.album) return openAlbum(t.dataset.album);
+    if (t.dataset.friend) return openFriend(t.dataset.friend);
+  });
+
+  // ---------- Render ----------
+  function render() {
+    renderTop(); renderTabs();
+    const main = $("#main");
+    ({ feed: renderFeed, explore: renderExplore, stats: renderStats, friends: renderFriends })[S.tab](main);
+    main.setAttribute("aria-labelledby", `tab-${S.tab}`);
+  }
+
+  function boot() {
+    document.querySelectorAll(".onboard").forEach(n => n.remove());
+    render(); paintLive();
+    if (S.connected) return;
+    const wall = ["kida", "sos", "charm", "gnx", "inrainbows", "overload", "hmhas", "dttg"];
+    $("#app").insertAdjacentHTML("beforeend", `
+      <section class="onboard" aria-label="Welcome">
+        <div>
+          <span class="label">Wavelength · Social music log</span>
+          <h1>Your friends’ music, on the record.</h1>
+          <p>Wavelength tracks what you play, lets you rate every album, and shows where your circle agrees and where it doesn’t.</p>
+        </div>
+        <div class="wall" aria-hidden="true">${wall.map(k => cover(k)).join("")}</div>
+        <div style="display:grid;gap:14px">
+          <button class="btn" id="connect">Connect Spotify</button>
+          <div class="loadline" aria-hidden="true"><div id="load"></div></div>
+          <span class="label">Prototype · uses demo data, nothing leaves this page</span>
+        </div>
+      </section>`);
+    $("#connect").addEventListener("click", e => {
+      const b = e.currentTarget; b.disabled = true; b.textContent = "Connecting…";
+      requestAnimationFrame(() => { $("#load").style.width = "100%"; });
+      setTimeout(() => {
+        S.connected = true; S.tab = "feed"; save();
+        const ob = $(".onboard"); ob.style.transition = "opacity .35s"; ob.style.opacity = "0";
+        setTimeout(() => { ob.remove(); toast("Spotify connected"); $("#main").focus(); }, 350);
+      }, 1150);
+    });
+    $("#connect").focus();
+  }
+  boot();
+})();
+</script>

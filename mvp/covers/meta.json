@@ -1,0 +1,87 @@
+{
+ "sos": {
+  "title": "SOS",
+  "artist": "SZA",
+  "year": "2022"
+ },
+ "kida": {
+  "title": "Kid A",
+  "artist": "Radiohead",
+  "year": "2000"
+ },
+ "chroma": {
+  "title": "CHROMAKOPIA",
+  "artist": "Tyler, The Creator",
+  "year": "2024"
+ },
+ "gnx": {
+  "title": "GNX",
+  "artist": "Kendrick Lamar",
+  "year": "2024"
+ },
+ "charm": {
+  "title": "Charm",
+  "artist": "Clairo",
+  "year": "2024"
+ },
+ "overload": {
+  "title": "The Overload",
+  "artist": "Yard Act",
+  "year": "2022"
+ },
+ "promises": {
+  "title": "Promises (feat. London Symphony Orchestra)",
+  "artist": "Floating Points, Pharoah Sanders, London Symphony Orchestra & Sam Shepherd",
+  "year": "2021"
+ },
+ "hmhas": {
+  "title": "HIT ME HARD AND SOFT",
+  "artist": "Billie Eilish",
+  "year": "2024"
+ },
+ "gemini": {
+  "title": "Gemini Rights",
+  "artist": "Steve Lacy",
+  "year": "2022"
+ },
+ "ctrl": {
+  "title": "Ctrl",
+  "artist": "SZA",
+  "year": "2017"
+ },
+ "inrainbows": {
+  "title": "In Rainbows",
+  "artist": "Radiohead",
+  "year": "2007"
+ },
+ "dttg": {
+  "title": "DON'T TAP THE GLASS",
+  "artist": "Tyler, The Creator",
+  "year": "2025"
+ },
+ "lonerism": {
+  "title": "Lonerism",
+  "artist": "Tame Impala",
+  "year": "2012"
+ },
+ "bewitched": {
+  "title": "Bewitched",
+  "artist": "Laufey",
+  "year": "2023"
+ },
+ "alligator": {
+  "title": "Alligator Bites Never Heal (Extended)",
+  "artist": "Doechii",
+  "year": "2025"
+ },
+ "sns": {
+  "title": "Short n' Sweet",
+  "artist": "Sabrina Carpenter",
+  "year": "2024"
+ },
+ "swag": {
+  "title": "SWAG",
+  "artist": "Justin Bieber",
+  "year": "2025"
+ }
+}
