@@ -219,6 +219,14 @@ textarea.input { min-height: 84px; resize: vertical; font-family: var(--serif); 
 </style>
 
 <div class="app" id="app">
+  <script>
+  // When shown inside the landing-page phone mockup, hide the Netlify badge (the outer page already shows one).
+  if (window.self !== window.top) {
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.tagName === "IFRAME") n.remove(); }); });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+</script>
   <header class="top bleed" id="top"></header>
   <main class="bleed" id="main" tabindex="-1"></main>
   <button class="live bleed" id="live" aria-label="Share what you're listening to">
